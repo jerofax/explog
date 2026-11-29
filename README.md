@@ -14,19 +14,19 @@
 
 Este repositorio reúne lo que hago en el curso de posgrado de **Matemáticas Experimentales**. La idea de fondo es la de la disciplina: usar la computadora como laboratorio, plantear una pregunta concreta, diseñar el experimento que la ataca y dejar que los datos sugieran (o tumben) conjeturas.
 
-Hay una carpeta por tema. Cada entrega es una **página de divulgación en HTML**, hecha con una [plantilla](plantilla/) común, y se puede leer en línea en **[jerofax.github.io/explog](https://jerofax.github.io/explog/)**. Los dos últimos temas están conectados: el teorema de Gauss-Bonnet discreto es el invariante que el flujo de Ricci combinatorio conserva mientras redistribuye la curvatura.
+Hay una carpeta por tema. Cada entrega es una **página de divulgación o una presentación en HTML**, hecha con una [plantilla](plantilla/) común, y se puede ver en línea en **[jerofax.github.io/explog](https://jerofax.github.io/explog/)**. Los dos temas de geometría están conectados por la curvatura: Gauss-Bonnet discreto mide la curvatura de Gauss de una malla, y la teoría geométrica de las burbujas explica por qué las películas de jabón tienen curvatura media constante.
 
 ---
 
 ## Estado
 
-> **En curso.** La primera entrega, el teorema de Erdős–Kac, está terminada. Gauss-Bonnet discreto y flujo de Ricci siguen en planeación.
+> **En curso.** El teorema de Erdős–Kac está terminado. La exposición sobre la teoría geométrica de las burbujas tiene las diapositivas listas y le faltan las fotos de los experimentos. Gauss-Bonnet discreto sigue en planeación.
 
 | Tema | Carpeta | Pregunta central | Estado |
 |---|---|---|---|
 | Teorema de Erdős–Kac | [`erdos-kac/`](erdos-kac/) · [guía](https://jerofax.github.io/explog/erdos-kac/) | ¿Cuántos factores primos distintos tiene un número típico, y cómo se distribuye esa cantidad? | Terminado |
 | Gauss-Bonnet discreto | [`gauss-bonnet-discreto/`](gauss-bonnet-discreto/) | ¿El defecto angular por unidad de área aproxima la curvatura de Gauss al refinar la malla? | Planeación |
-| Flujo de Ricci | [`flujo-de-ricci/`](flujo-de-ricci/) | Flujo de Ricci combinatorio sobre superficies trianguladas | Planeación, tema compartido |
+| Teoría geométrica de las burbujas | [`burbujas/`](burbujas/) · [presentación](https://jerofax.github.io/explog/burbujas/) | ¿Cuál es la superficie de menor área que se apoya en un borde, o que encierra y separa dos volúmenes? | En curso: faltan fotos |
 
 ## El hilo conductor
 
@@ -42,7 +42,15 @@ $$
 \sum_{v} \delta(v) = 2\pi\,\chi ,
 $$
 
-donde $\chi$ es la característica de Euler. Ese total depende solo de la topología. El **flujo de Ricci combinatorio** cambia la geometría de la malla, y con ella la curvatura de cada vértice, pero no puede cambiar la suma: la curvatura se *mueve*, no se crea ni se destruye. Es lo que intenta mostrar el banner.
+donde $\chi$ es la característica de Euler. Ese total depende solo de la topología: la curvatura se puede mover de un vértice a otro, pero no se crea ni se destruye. Es lo que intenta mostrar el banner.
+
+La otra curvatura que aparece en el repositorio es la **curvatura media** $H = (\kappa_1 + \kappa_2)/2$. Una película de jabón minimiza el área, y la primera variación del área,
+
+$$
+\frac{d}{dt}\Big|_{t=0} \text{Área}(\Sigma_t) = -2\int_\Sigma H\,\varphi\,dA ,
+$$
+
+dice que sin aire encerrado $H = 0$ y con aire encerrado $H$ es constante, igual a $\Delta p / 4\gamma$. Probar que el mínimo existe cuando la película tiene aristas y puntos singulares obligó a inventar la **teoría geométrica de la medida**. Ese es el tema de [`burbujas/`](burbujas/).
 
 ## Estructura del repositorio
 
@@ -58,11 +66,12 @@ explog/
 │   ├── README.md
 │   ├── src/
 │   └── notebooks/
-├── flujo-de-ricci/
-│   ├── README.md          # tema compartido, con sección de Contribuciones
-│   └── jeronimo/          # mi parte, separada e identificable
-│       ├── src/
-│       └── notebooks/
+├── burbujas/
+│   ├── README.md          # la historia, los experimentos y cómo presentar
+│   ├── index.html         # las diapositivas (las publica GitHub Pages)
+│   ├── Teoria-Geometrica-Burbujas.html   # las mismas diapositivas en un solo archivo
+│   ├── dibujos.py         # genera los dibujos SVG
+│   └── img/               # retratos y fotos de los experimentos
 ├── plantilla/             # identidad visual común: core/, bases, catálogo, herramientas
 ├── index.html             # portada de jerofax.github.io/explog
 ├── assets/banner.svg
@@ -90,14 +99,15 @@ Cada carpeta tiene sus notebooks, que se pueden abrir con Jupyter o directamente
 
 - Erdős, P. y Kac, M. (1940). *The Gaussian law of errors in the theory of additive number theoretic functions*. **American Journal of Mathematics**, 62, 738–742. [doi:10.2307/2371483](https://doi.org/10.2307/2371483)
 - Granville, A. y Soundararajan, K. (2007). *Sieving and the Erdős–Kac theorem*. En *Equidistribution in Number Theory, An Introduction*, Springer, 15–27. [arXiv:math/0606039](https://arxiv.org/abs/math/0606039)
-- Chow, B. y Luo, F. (2003). *Combinatorial Ricci flows on surfaces*. **Journal of Differential Geometry**, 63(1), 97–129. [doi:10.4310/jdg/1080835659](https://doi.org/10.4310/jdg/1080835659)
+- Hutchings, M., Morgan, F., Ritoré, M. y Ros, A. (2002). *Proof of the double bubble conjecture*. **Annals of Mathematics** 155.
+- Morgan, F. (2016). *Geometric Measure Theory: A Beginner's Guide*, 5.ª ed. Academic Press.
 - [COMPLETAR: referencia(s) para Gauss-Bonnet discreto]
 
 Cada carpeta tiene sus referencias específicas.
 
 ## Licencia
 
-[MIT](LICENSE). En `flujo-de-ricci/`, la autoría de cada parte se indica en su README.
+[MIT](LICENSE). Los retratos de `burbujas/img/` conservan su licencia de Wikimedia Commons, indicada en el README de la carpeta.
 
 ---
 

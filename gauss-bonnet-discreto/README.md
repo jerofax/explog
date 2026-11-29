@@ -46,4 +46,4 @@ gauss-bonnet-discreto/
 ## Referencias
 
 - [COMPLETAR]
-- Conexión con el flujo de Ricci: ver [`../flujo-de-ricci/`](../flujo-de-ricci/).
+- Relación con la curvatura media de las películas de jabón: ver [`../burbujas/`](../burbujas/).
