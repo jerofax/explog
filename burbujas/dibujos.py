@@ -450,14 +450,14 @@ def mobius():
 
 # ── 7. Taylor: los tres tipos de puntos ───────────────────────────────────
 def taylor():
-    W, H = 1728, 470
+    W, H = 1728, 500
     alto = 1.2
     c = []
     # Plano
     cam = Camara(288, 330, 165, azimut=22, inclinacion=25)
     q3 = [(-1.1, 0, 0), (1.1, 0, 0), (1.1, alto, 0), (-1.1, alto, 0)]
     c.append(f'<path style="fill: var(--morado); fill-opacity: 0.16; stroke: var(--morado); stroke-width: 2.5; stroke-linejoin: round" d="{ruta([cam(p) for p in q3], True)}"/>')
-    c.append(texto(288, 452, "Plano", "", 32, extra=' font-weight="600"'))
+    c.append(texto(288, 488, "Plano", "", 44, extra=' font-weight="600"'))
     # Y
     cam = Camara(864, 330, 165, azimut=22, inclinacion=25)
     c += laminas(cam, (90, 210, 330), alto, opaco=False)
@@ -467,8 +467,8 @@ def taylor():
         arco = [cam((0.3 * math.cos(a * GR), alto, 0.3 * math.sin(a * GR))) for a in linspace(a0 + 8, a0 + 112, 30)]
         c.append(f'<path class="trazo t-morado" style="stroke-width: 2.5" d="{ruta(arco)}"/>')
     e = cam((0.62 * math.cos(270 * GR), alto, 0.62 * math.sin(270 * GR)))
-    c.append(texto(e[0], e[1] - 6, "120°", "r", 30))
-    c.append(texto(864, 452, "Y: tres láminas a 120°", "", 32, extra=' font-weight="600"'))
+    c.append(texto(e[0], e[1] - 6, "120°", "r", 40))
+    c.append(texto(864, 488, "Y: tres láminas a 120°", "", 44, extra=' font-weight="600"'))
     # T: el cono sobre las aristas del tetraedro
     cam = Camara(1440, 225, 185, azimut=18, inclinacion=18)
     rr = math.sqrt(8 / 9)
@@ -497,11 +497,37 @@ def taylor():
     c.append(f'<path class="trazo t-morado" style="stroke-width: 3" d="{ruta(arco)}"/>')
     medio = unit(suma(a, b))
     e = cam(esc(medio, 0.62))
-    c.append(texto(e[0] + 10, e[1], "109.47°", "r", 28, "start"))
+    c.append(texto(e[0] + 10, e[1], "109.47°", "r", 40, "start"))
     o = cam(O)
     c.append(f'<circle cx="{n(o[0])}" cy="{n(o[1])}" r="7" style="fill: var(--tinta)"/>')
-    c.append(texto(1440, 452, "T: cuatro curvas a 109.47°", "", 32, extra=' font-weight="600"'))
-    return svg("Los tres tipos de puntos de Taylor: un plano; tres láminas que se juntan a 120 grados; cuatro curvas que se juntan a 109.47 grados en el centro de un tetraedro", W, H, c)
+    c.append(texto(1440, 488, "T: cuatro curvas a 109.47°", "", 44, extra=' font-weight="600"'))
+    return svg("Los tres tipos de puntos de Taylor: un plano; tres láminas que se juntan a 120 grados; cuatro curvas que se juntan a 109.47 grados en el centro de un tetraedro", W, H, c, extra=' style="flex: 1 1 0; min-height: 0; width: 100%"')
+
+
+# ── Tetraedro: película en el marco (diapositiva de las leyes de Plateau) ──
+def tetraedro():
+    W, H = 640, 600
+    cam = Camara(320, 360, 250, azimut=20, inclinacion=16)
+    rr = math.sqrt(8 / 9)
+    V = [(0, 1, 0)] + [(rr * math.cos(a * GR), -1 / 3, rr * math.sin(a * GR)) for a in (90, 210, 330)]
+    O = (0, 0, 0)
+    items = []
+    for i in range(4):
+        for j in range(i + 1, 4):
+            tri = [O, V[i], V[j]]
+            prof = sum(cam.prof(q) for q in tri) / 3
+            items.append((prof, f'<path style="fill: var(--morado); fill-opacity: 0.14; stroke: var(--morado); stroke-width: 1.5; stroke-linejoin: round" d="{ruta([cam(q) for q in tri], True)}"/>'))
+    for v in V:
+        prof = cam.prof(esc(v, 0.5)) + 0.01
+        items.append((prof, f'<path class="trazo t-fuerte-amarillo" style="stroke-width: 5" d="M{pt(cam(O))} L{pt(cam(v))}"/>'))
+    for i in range(4):
+        for j in range(i + 1, 4):
+            prof = cam.prof(esc(suma(V[i], V[j]), 0.5)) + 0.02
+            items.append((prof, f'<path class="trazo t-tinta" style="stroke-width: 6; stroke-linecap: round" d="M{pt(cam(V[i]))} L{pt(cam(V[j]))}"/>'))
+    c = [t for _, t in sorted(items, key=lambda t: t[0])]
+    o = cam(O)
+    c.append(f'<circle cx="{n(o[0])}" cy="{n(o[1])}" r="8" style="fill: var(--tinta)"/>')
+    return svg("Película de jabón en un marco de tetraedro: seis láminas triangulares que van de las aristas al centro, y cuatro curvas que se juntan en el centro", W, H, c)
 
 
 # ── 8. Dobles burbujas ────────────────────────────────────────────────────
@@ -625,9 +651,6 @@ DIBUJOS = {
     "esfera": esfera,
     "crisis": crisis,
     "cubo-bolitas": cubo_bolitas,
-    "escalera": escalera,
-    "flujo": flujo,
-    "mobius": mobius,
     "taylor": taylor,
     "dobles": dobles,
     "prueba-estructura": prueba_estructura,
