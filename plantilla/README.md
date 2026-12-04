@@ -22,13 +22,13 @@ Catálogo en línea: [presentación](https://jerofax.github.io/explog/plantilla/
 
 ## Cómo empezar un tema nuevo
 
-1. Crea la carpeta del tema en la raíz del repositorio, por ejemplo `gauss-bonnet-discreto/`.
+1. Crea la carpeta del tema en la raíz del repositorio, por ejemplo `mi-tema/`.
 2. Copia ahí `plantilla/divulgacion/_base/index.html`.
 3. Cambia las rutas `../../core/` por `../plantilla/core/`.
 4. Para el archivo único autocontenido:
 
    ```bash
-   python plantilla/herramientas/exportar.py gauss-bonnet-discreto -o gauss-bonnet-discreto/Gauss-Bonnet.html
+   python plantilla/herramientas/exportar.py mi-tema -o mi-tema/Mi-Tema.html
    ```
 
 Las licencias de las fuentes y librerías incluidas están junto a cada una, en `core/fuentes/` y `core/vendor/`.

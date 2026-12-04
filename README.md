@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Una malla triangulada en la que la curvatura empieza concentrada en unos pocos vértices y se redistribuye sin que cambie la suma total" width="100%">
+  <img src="assets/banner.svg" alt="A la izquierda, cuántos números hasta un millón tienen cada cantidad de factores primos distintos; a la derecha, una doble burbuja" width="100%">
 </p>
 
 <h1 align="center">Explog</h1>
@@ -14,43 +14,34 @@
 
 Este repositorio reúne lo que hago en el curso de posgrado de **Matemáticas Experimentales**. La idea de fondo es la de la disciplina: usar la computadora como laboratorio, plantear una pregunta concreta, diseñar el experimento que la ataca y dejar que los datos sugieran (o tumben) conjeturas.
 
-Hay una carpeta por tema. Cada entrega es una **página de divulgación o una presentación en HTML**, hecha con una [plantilla](plantilla/) común, y se puede ver en línea en **[jerofax.github.io/explog](https://jerofax.github.io/explog/)**. Los dos temas de geometría están conectados por la curvatura: Gauss-Bonnet discreto mide la curvatura de Gauss de una malla, y la teoría geométrica de las burbujas explica por qué las películas de jabón tienen curvatura media constante.
+Hay una carpeta por tema. Cada entrega es una **página de divulgación o una presentación en HTML**, hecha con una [plantilla](plantilla/) común, y se puede ver en línea en **[jerofax.github.io/explog](https://jerofax.github.io/explog/)**.
 
 ---
 
 ## Estado
 
-> **En curso.** El teorema de Erdős–Kac y la exposición sobre la teoría geométrica de las burbujas están terminados. Gauss-Bonnet discreto sigue en planeación.
+> Las dos entregas, el teorema de Erdős–Kac y la exposición sobre la teoría geométrica de las burbujas, están terminadas.
 
 | Tema | Carpeta | Pregunta central | Estado |
 |---|---|---|---|
 | Teorema de Erdős–Kac | [`erdos-kac/`](erdos-kac/) · [guía](https://jerofax.github.io/explog/erdos-kac/) | ¿Cuántos factores primos distintos tiene un número típico, y cómo se distribuye esa cantidad? | Terminado |
-| Gauss-Bonnet discreto | [`gauss-bonnet-discreto/`](gauss-bonnet-discreto/) | ¿El defecto angular por unidad de área aproxima la curvatura de Gauss al refinar la malla? | Planeación |
 | Teoría geométrica de las burbujas | [`burbujas/`](burbujas/) · [presentación](https://jerofax.github.io/explog/burbujas/) | ¿Por qué las burbujas tienen la forma que tienen, y por qué demostrarlo tomó más de cien años? | Terminado |
 
-## El hilo conductor
+## Las entregas
 
-En una superficie triangulada cerrada, el **defecto angular** de un vértice es
-
-$$
-\delta(v) = 2\pi - \sum_{\text{ángulos en } v} \theta ,
-$$
-
-y la versión discreta del teorema de **Gauss-Bonnet** dice que
+**Teorema de Erdős–Kac.** Si $\omega(n)$ es el número de factores primos distintos de $n$, entonces
 
 $$
-\sum_{v} \delta(v) = 2\pi\,\chi ,
+\frac{\omega(n) - \log\log n}{\sqrt{\log\log n}} \;\longrightarrow\; \mathcal{N}(0,1).
 $$
 
-donde $\chi$ es la característica de Euler. Ese total depende solo de la topología: la curvatura se puede mover de un vértice a otro, pero no se crea ni se destruye. Es lo que intenta mostrar el banner.
+La guía lo explora con experimentos numéricos hasta $N = 10^9$.
 
-La otra curvatura que aparece en el repositorio es la **curvatura media** $H = (\kappa_1 + \kappa_2)/2$. Una película de jabón minimiza el área, y la primera variación del área,
+**Teoría geométrica de las burbujas.** Una película de jabón minimiza su área. La exposición cuenta, con fotos y experimentos, cómo las leyes que Plateau observó con jabón se volvieron teoremas, y llega al teorema de la doble burbuja: tres casquetes esféricos que se juntan a 120°, con
 
 $$
-\frac{d}{dt}\Big|_{t=0} \text{Área}(\Sigma_t) = -2\int_\Sigma H\,\varphi\,dA ,
+\frac{1}{r_3} = \frac{1}{r_1} - \frac{1}{r_2}.
 $$
-
-dice que sin aire encerrado $H = 0$ y con aire encerrado $H$ es constante, igual a $\Delta p / 4\gamma$. Probar que el mínimo existe cuando la película tiene aristas y puntos singulares obligó a inventar la **teoría geométrica de la medida**. Ese es el tema de [`burbujas/`](burbujas/).
 
 ## Estructura del repositorio
 
@@ -62,10 +53,6 @@ explog/
 │   ├── Teorema-Erdos-Kac.html   # la misma guía en un solo archivo
 │   ├── fuente.html, datos.json, generar_datos.py, construir.py
 │   └── notebooks/Erdos_Kac.ipynb
-├── gauss-bonnet-discreto/
-│   ├── README.md
-│   ├── src/
-│   └── notebooks/
 ├── burbujas/
 │   ├── README.md          # la historia, los experimentos y cómo presentar
 │   ├── index.html         # las diapositivas (las publica GitHub Pages)
@@ -93,7 +80,7 @@ source .venv/bin/activate   # en Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Cada carpeta tiene sus notebooks, que se pueden abrir con Jupyter o directamente en Google Colab. Para reconstruir una guía, mira el README de su carpeta.
+Los notebooks de `erdos-kac/` se pueden abrir con Jupyter o directamente en Google Colab. Para reconstruir una guía, mira el README de su carpeta.
 
 ## Referencias
 
@@ -101,7 +88,6 @@ Cada carpeta tiene sus notebooks, que se pueden abrir con Jupyter o directamente
 - Granville, A. y Soundararajan, K. (2007). *Sieving and the Erdős–Kac theorem*. En *Equidistribution in Number Theory, An Introduction*, Springer, 15–27. [arXiv:math/0606039](https://arxiv.org/abs/math/0606039)
 - Hutchings, M., Morgan, F., Ritoré, M. y Ros, A. (2002). *Proof of the double bubble conjecture*. **Annals of Mathematics** 155.
 - Morgan, F. (2016). *Geometric Measure Theory: A Beginner's Guide*, 5.ª ed. Academic Press.
-- [COMPLETAR: referencia(s) para Gauss-Bonnet discreto]
 
 Cada carpeta tiene sus referencias específicas.
 
