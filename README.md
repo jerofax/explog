@@ -20,13 +20,13 @@ Hay una carpeta por tema. Cada entrega es una **página de divulgación o una pr
 
 ## Estado
 
-> **En curso.** El teorema de Erdős–Kac está terminado. La exposición sobre la teoría geométrica de las burbujas tiene las diapositivas listas y le faltan las fotos de los experimentos. Gauss-Bonnet discreto sigue en planeación.
+> **En curso.** El teorema de Erdős–Kac y la exposición sobre la teoría geométrica de las burbujas están terminados. Gauss-Bonnet discreto sigue en planeación.
 
 | Tema | Carpeta | Pregunta central | Estado |
 |---|---|---|---|
 | Teorema de Erdős–Kac | [`erdos-kac/`](erdos-kac/) · [guía](https://jerofax.github.io/explog/erdos-kac/) | ¿Cuántos factores primos distintos tiene un número típico, y cómo se distribuye esa cantidad? | Terminado |
 | Gauss-Bonnet discreto | [`gauss-bonnet-discreto/`](gauss-bonnet-discreto/) | ¿El defecto angular por unidad de área aproxima la curvatura de Gauss al refinar la malla? | Planeación |
-| Teoría geométrica de las burbujas | [`burbujas/`](burbujas/) · [presentación](https://jerofax.github.io/explog/burbujas/) | ¿Cuál es la superficie de menor área que se apoya en un borde, o que encierra y separa dos volúmenes? | En curso: faltan fotos |
+| Teoría geométrica de las burbujas | [`burbujas/`](burbujas/) · [presentación](https://jerofax.github.io/explog/burbujas/) | ¿Por qué las burbujas tienen la forma que tienen, y por qué demostrarlo tomó más de cien años? | Terminado |
 
 ## El hilo conductor
 
